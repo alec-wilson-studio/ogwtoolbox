@@ -6,6 +6,7 @@
 
 #include <Windows/MainWindow.h>
 #include <Modules/PluginModule.h>
+#include <OpenGW/OpenGWControls.h>
 
 
 namespace {
@@ -86,8 +87,12 @@ void MainWindow::Draw(IDirect3DDevice9*)
         RefreshButtons();
     }
     static bool open = true;
-    ImGui::SetNextWindowSize(ImVec2(110.0f, 300.0f), ImGuiCond_FirstUseEver);
-    if (ImGui::Begin(Name(), show_closebutton ? &open : nullptr, GetWinFlags())) {
+    // OpenGW: sized to its rows (the trimmed set left an empty box over the game's windows); full-width rows need a floor
+    // OpenGW: a first run's place is right of the client's own top-left popups ("Skill Unlocked!", the inventory: they end near x 290), not ImGui's 60, 60 over them (playtest 11-30)
+    ImGui::SetNextWindowPos(ImVec2(300.0f, 60.0f), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSizeConstraints(ImVec2(120.0f, 0.0f), ImVec2(FLT_MAX, FLT_MAX));
+    if (ImGui::Begin(Name(), show_closebutton ? &open : nullptr, GetWinFlags(ImGuiWindowFlags_AlwaysAutoResize))) {
+        OpenGWControls::DrawInMainWindow(); // OpenGW: the demo's controls, above the module rows
         ImGui::PushFont(FontLoader::GetFont(), static_cast<float>(FontLoader::FontSize::header2));
         bool drawn = false;
         const size_t msize = modules_to_draw.size();

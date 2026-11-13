@@ -1,3 +1,5 @@
+> **OpenGW fork:** this tree is the OpenGW Toolbox. What differs, and the module list, are in [opengw/README.md](opengw/README.md).
+
 # GWToolbox++
 
 ## A set of tools for Guild Wars Players

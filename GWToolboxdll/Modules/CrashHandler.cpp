@@ -48,7 +48,7 @@ namespace {
     std::wstring ResolveCrashFolder()
     {
         std::filesystem::path folder;
-        if (!PathGetDocumentsPath(folder, L"GWToolboxpp"))
+        if (!PathGetDocumentsPath(folder, L"OpenGWToolbox")) // OpenGW: its own folder
             return L"";
         if (std::filesystem::path computer; PathGetComputerName(computer))
             folder /= computer;

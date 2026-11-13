@@ -19,6 +19,8 @@ public:
 
     // MSVC can't reflect member names of internal-linkage types, so glaze-serialized structs are nested in the class
     struct ThemeSettings {
+        int ThemeVersion = 0; // OpenGW: 3 = written by a build whose default is the stock-client look
+        bool StockClientFrames = true;
         float FontGlobalScale = 1.0f;
         float GlobalAlpha = 1.0f;
         std::array<float, 2> WindowPadding{};
@@ -59,6 +61,9 @@ public:
 
     void DrawSettingsInternal() override;
 
+    // OpenGW: the stock-client frame, gradients and bevels over what ImGui drew this frame (see ToolboxTheme.cpp)
+    void DrawWindowChrome() const;
+
     ToolboxIni* GetLayoutIni(bool reload = true);
     ToolboxIni* GetThemeIni(bool reload = true);
 
@@ -69,6 +74,7 @@ private:
     ImGuiStyle ini_style;
     bool layout_dirty = false;
     bool imgui_style_loaded = false;
+    bool stock_frames = true;
 
     std::map<std::string, WindowLayout> layout;
 

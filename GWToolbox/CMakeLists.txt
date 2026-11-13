@@ -7,6 +7,7 @@ FILE(GLOB SOURCES CONFIGURE_DEPENDS
 add_executable(GWToolbox)
 target_sources(GWToolbox PRIVATE ${SOURCES})
 target_precompile_headers(GWToolbox PRIVATE "stdafx.h")
+set_target_properties(GWToolbox PROPERTIES OUTPUT_NAME "OpenGWToolbox") # OpenGW: its own launcher name (the DLL's: OpenGWName.h)
 
 set_target_properties(GWToolbox PROPERTIES
     LINK_FLAGS_RELEASE "/SUBSYSTEM:WINDOWS"

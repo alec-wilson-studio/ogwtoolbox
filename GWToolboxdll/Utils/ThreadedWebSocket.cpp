@@ -63,6 +63,9 @@ void ThreadedWebSocket::SetOnClose(NotifyCallback cb)
 
 void ThreadedWebSocket::Connect()
 {
+#ifdef OPENGW_OFFLINE
+    return; // OpenGW: no network in the binary; the socket never opens (GWMarketWindow shows nothing)
+#endif
     if (pending_disconnect_.load()) return;
     connect_requested_ = true;
     EnsureThreadRunning();
@@ -70,6 +73,9 @@ void ThreadedWebSocket::Connect()
 
 bool ThreadedWebSocket::Send(std::string payload)
 {
+#ifdef OPENGW_OFFLINE
+    return false; // OpenGW: as Connect
+#endif
     if (pending_disconnect_.load()) return false;
     connect_requested_ = true;
     EnsureThreadRunning();

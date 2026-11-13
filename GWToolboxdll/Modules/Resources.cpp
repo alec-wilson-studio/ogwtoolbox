@@ -532,7 +532,7 @@ std::filesystem::path Resources::GetComputerFolderPath()
     ASSERT(PathGetComputerName(computer_name));
 
     std::filesystem::path docpath;
-    ASSERT(PathGetDocumentsPath(docpath, L"GWToolboxpp"));
+    ASSERT(PathGetDocumentsPath(docpath, L"OpenGWToolbox")); // OpenGW: its own folder, never a real Toolbox's settings
     docpath = docpath / computer_name;
 
     ASSERT(PathCreateDirectorySafe(docpath));
@@ -697,6 +697,13 @@ bool Resources::Download(const std::string& url, std::string& response)
 
 bool Resources::Download(const std::string& url, std::string& response, int& statusCode)
 {
+#ifdef OPENGW_OFFLINE
+    // OpenGW: no network in the binary; every request fails here, before curl.
+    statusCode = 0;
+    response = std::format("OpenGW offline: not downloading {}", url);
+    Log::Log("%s\n", response.c_str());
+    return false;
+#endif
     RestClient r;
     InitRestClient(&r);
     r.SetUrl(url.c_str());
@@ -773,6 +780,12 @@ void Resources::Download(const std::string& url, AsyncLoadMbCallback callback, v
 
 bool Resources::Post(const std::string& url, const std::string& payload, std::string& response)
 {
+#ifdef OPENGW_OFFLINE
+    // OpenGW: no network in the binary; every request fails here, before curl.
+    response = std::format("OpenGW offline: not posting to {}", url);
+    Log::Log("%s\n", response.c_str());
+    return false;
+#endif
     RestClient r;
     InitRestClient(&r);
     r.SetMethod(HttpMethod::Post);

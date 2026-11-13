@@ -78,14 +78,13 @@
 #include <Windows/TradeWindow.h>
 #include <Windows/TravelWindow.h>
 
-#ifdef _DEBUG
+// OpenGW: upstream includes these in _DEBUG only; they are registered (off) in every build here
 #include <Windows/DoorMonitorWindow.h>
 #include <Windows/PacketLoggerWindow.h>
 #include <Windows/SkillListingWindow.h>
 #include <Windows/StringDecoderWindow.h>
 #include <Windows/PlaystyleRestrictionsWindow.h>
 #include <Modules/RiverModule.h>
-#endif
 
 #include <Windows/GWMarketWindow.h>
 #include <Windows/InventorySorting.h>
@@ -161,21 +160,23 @@ namespace {
 
     constexpr const char* modules_ini_section = "Toolbox Modules";
 
+    // OpenGW (spec): upstream's whole list, minus what cannot work on our server (each "OpenGW out" line says why); upstream's
+    // debug-only entries are in, off. opengw/tests/registered_set.py holds this list.
     std::vector<ModuleToggle> optional_modules = {
 #if USE_OBFUSCATOR
         Obfuscator::Instance(),
 #endif
-        PluginModule::Instance(),
+        // OpenGW out: PluginModule, plugins link against GWToolboxdll.dll; this DLL is OpenGWToolbox.dll and the logger is built in
         BackupModule::Instance(),
         ChatFilter::Instance(),
         ItemDrops::Instance(),
         PartyWindowModule::Instance(),
         //HeroPanelPositionModule::Instance(),
         ToastNotifications::Instance(),
-        DiscordModule::Instance(),
-        TwitchModule::Instance(),
-        TeamspeakModule::Instance(),
-        Teamspeak5Module::Instance(),
+        // OpenGW out: DiscordModule, external app (Discord SDK)
+        // OpenGW out: TwitchModule, external service (Twitch IRC, its own sockets outside the offline choke)
+        // OpenGW out: TeamspeakModule, external app
+        // OpenGW out: Teamspeak5Module, external app
         ObserverModule::Instance(),
         HintsModule::Instance(),
         MouseFix::Instance(),
@@ -186,11 +187,9 @@ namespace {
         ResignLogModule::Instance(),
         PathfindingWindow::Instance(),
         QuestModule::Instance(),
-#ifdef _DEBUG
-        TestHarness::Instance(),
-#endif
+        // OpenGW out: TestHarness, upstream's debug test harness
         VanquishMapOverlayWidget::Instance(),
-        PartyBroadcast::Instance(),
+        // OpenGW out: PartyBroadcast, party search (MMO)
         CodeOptimiserModule::Instance(),
 #if 0
         ExtraWeaponSets::Instance(),
@@ -209,9 +208,7 @@ namespace {
         {DangerRingsModule::Instance(), false},
         LootBeaconsModule::Instance(),
         {SkillRangeRingsModule::Instance(), false},
-#ifdef _DEBUG
-        {RiverModule::Instance(), false},
-#endif
+        {RiverModule::Instance(), false}, // OpenGW: upstream debug-only, here in every build, off
         CartographerWidget::Instance(),
         PartyDamage::Instance(),
         BondsWidget::Instance(),
@@ -224,9 +221,7 @@ namespace {
         LatencyWidget::Instance(),
         SkillMonitorWidget::Instance(),
         MissionMapWidget::Instance(),
-#if _DEBUG
-        InventoryOverlayWidget::Instance(),
-#endif
+        {InventoryOverlayWidget::Instance(), false}, // OpenGW: upstream debug-only, here in every build, off
         ActiveQuestWidget::Instance(),
         TitleTrackerWidget::Instance(),
         BountyKillTrackerWidget::Instance(),
@@ -237,10 +232,10 @@ namespace {
         TravelWindow::Instance(),
         InfoWindow::Instance(),
         MaterialsWindow::Instance(),
-        TradeWindow::Instance(),
+        // OpenGW out: TradeWindow, trade search (MMO)
         NotePadWindow::Instance(),
         ObjectiveTimerWindow::Instance(),
-        FactionLeaderboardWindow::Instance(),
+        // OpenGW out: FactionLeaderboardWindow, live faction leaderboard (MMO)
         DailyQuests::Instance(),
         FriendListWindow::Instance(),
         ObserverPlayerWindow::Instance(),
@@ -257,15 +252,18 @@ namespace {
         DropTrackerWindow::Instance(),
         GWMarketWindow::Instance(),
         InventorySorting::Instance(),
-#ifdef _DEBUG
-        {PlaystyleRestrictionsWindow::Instance(), false},
-#endif
-        FavorTracker::Instance(),
+        {PlaystyleRestrictionsWindow::Instance(), false}, // OpenGW: upstream debug-only, here in every build, off
+        // OpenGW out: FavorTracker, Favor of the Gods, world-wide (MMO)
         LoginModule::Instance(),
         {AccountInventoryWindow::Instance(), false},
         {PerformanceWindow::Instance(), false},
         TexmodModule::Instance(),
-        {SplashScreenModule::Instance(), false}
+        {SplashScreenModule::Instance(), false},
+        // OpenGW: upstream's debug-build windows, here in every build, off: research tools
+        {PacketLoggerWindow::Instance(), false},
+        {StringDecoderWindow::Instance(), false},
+        {DoorMonitorWindow::Instance(), false},
+        {SkillListingWindow::Instance(), false},
     };
 
     bool modules_sorted = false;
@@ -283,16 +281,7 @@ void ToolboxSettings::LoadModules(ToolboxIni* ini)
 
     inifile = ini;
 
-#ifdef _DEBUG
-#if 0
-    GWToolbox::ToggleModule(PartySearchWindow::Instance());
-    GWToolbox::ToggleModule(GWFileRequester::Instance());
-#endif
-    GWToolbox::ToggleModule(PacketLoggerWindow::Instance());
-    GWToolbox::ToggleModule(StringDecoderWindow::Instance());
-    GWToolbox::ToggleModule(DoorMonitorWindow::Instance());
-    GWToolbox::ToggleModule(SkillListingWindow::Instance());
-#endif
+    // OpenGW: upstream's debug windows are in optional_modules (off); PartySearchWindow and GWFileRequester stay out (#if 0 upstream).
     GWToolbox::ToggleModule(VendorFix::Instance());
     GWToolbox::ToggleModule(AudioSettings::Instance());
 
@@ -346,8 +335,6 @@ void ToolboxSettings::DrawSettingsInternal()
     ImGui::Unindent();
     ImGui::Separator();
 
-    Updater::Instance().DrawSettingsInternal();
-    ImGui::Separator();
 
     ImGui::CheckboxWithHelp("Save Location Data", &save_location_data, "Toolbox will save your location every second in a file in Settings Folder.");
     const auto cols = static_cast<size_t>(floor(ImGui::GetWindowWidth() / (170.0f * ImGui::FontScale())));

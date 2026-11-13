@@ -44,6 +44,7 @@
 #include <Modules/ToolboxSettings.h>
 #include <Modules/ToolboxTheme.h>
 #include <Modules/TransmoModule.h>
+#include <OpenGW/OpenGWCharModel.h>
 #include <Modules/Updater.h>
 #include <Windows/SettingsWindow.h>
 
@@ -52,6 +53,14 @@
 
 #include <Utils/TextUtils.h>
 #include "Utils/FontLoader.h"
+#include "OpenGW/OpenGWGuard.h"
+#include "OpenGW/OpenGWControls.h"
+#include "OpenGW/OpenGWLogger.h"
+#include "OpenGW/OpenGWLayout.h"
+#include "OpenGW/OpenGWPartyBar.h"
+#include "OpenGW/OpenGWPointer.h"
+#include "OpenGW/OpenGWTomeBook.h"
+#include "OpenGW/OpenGWKit.h"
 
 #include <EmbeddedResource.h>
 #include "resource.h"
@@ -170,6 +179,7 @@ namespace {
     }
 
     bool imgui_initialized = false;
+    bool fonts_started = false; // OpenGW: a guard close before the first Draw never loads fonts, so terminate must not wait for them
 
     bool AttachImgui(IDirect3DDevice9* device)
     {
@@ -197,13 +207,9 @@ namespace {
 
         imgui_initialized = true;
 
-        Resources::EnsureFileExists(Resources::GetPath(L"Font.ttf"), "https://raw.githubusercontent.com/gwdevhub/GWToolboxpp/master/resources/Font.ttf", [](const bool success, const std::wstring& error) {
-            FontLoader::LoadFonts();
-            if (!success) {
-                Log::ErrorW(L"Cannot download font, please download it manually!\n%s", error.c_str());
-                GWToolbox::SignalTerminate();
-            }
-        });
+        // OpenGW: the compiled-in font (Font.ttf is optional), no download and no terminate: offline, a failed download closed Toolbox.
+        FontLoader::LoadFonts();
+        fonts_started = true;
 
         return true;
     }
@@ -1019,7 +1025,7 @@ void GWToolbox::Disable()
 
 bool GWToolbox::CanTerminate()
 {
-    return modules_terminating.empty() && FontLoader::FontsLoaded() && modules_enabled.empty() && !imgui_initialized && !event_handler_attached;
+    return modules_terminating.empty() && (FontLoader::FontsLoaded() || !fonts_started) && modules_enabled.empty() && !imgui_initialized && !event_handler_attached;
 }
 
 void GWToolbox::Update(GW::HookStatus*)
@@ -1109,14 +1115,16 @@ void GWToolbox::Draw(IDirect3DDevice9* device)
         io.IniFilename = imgui_inifile.bytes;
         imgui_inifile_changed = false;
     }
+    // OpenGW: the guard re-reads here (Draw stays hooked while disabled); anything but Loopback6112 keeps Toolbox disabled (inert).
+    if (!OpenGWGuard::Tick()) return;
     if (gwtoolbox_disabled) {
         can_render_toolbox = false;
-        if (!ShouldDisableToolbox()) {
+        if (!ShouldDisableToolbox() && OpenGWGuard::IsOn()) {
             Enable();
         }
         return;
     }
-    if (ShouldDisableToolbox()) {
+    if (ShouldDisableToolbox() || !OpenGWGuard::IsOn()) {
         Disable();
         return;
     }
@@ -1202,6 +1210,7 @@ void GWToolbox::Draw(IDirect3DDevice9* device)
         ImGui::DrawConfirmDialog();
         if ((ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_ViewportsEnable) == 0) ImGui::ClampAllWindowsToScreen(gwtoolbox_state < GWToolboxState::DrawTerminating && ToolboxSettings::clamp_windows_to_screen);
     }
+    ToolboxTheme::Instance().DrawWindowChrome(); // OpenGW: the stock-client frame and shading on every window drawn above
     ImGui::EndFrame();
     ImGui::Render();
     ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
@@ -1239,6 +1248,9 @@ void GWToolbox::UpdateInitialising(float)
 {
     ASSERT(gwtoolbox_state == GWToolboxState::Initialising);
 
+    // OpenGW: the loopback guard first; a Terminate outcome stops here.
+    if (!OpenGWGuard::Startup()) return;
+
     Log::Log("Creating Toolbox\n");
 
     Resources::EnsureFolderExists(Resources::GetComputerFolderPath());
@@ -1260,7 +1272,7 @@ void GWToolbox::UpdateInitialising(float)
     ToggleModule(DialogModule::Instance());
 
     ToggleModule(GwDatModule::Instance());
-    ToggleModule(Updater::Instance());
+    // OpenGW: not registered: Updater (it would replace the fork's DLL)
     ToggleModule(ChatCommands::Instance());
     ToggleModule(TransmoModule::Instance());
     ToggleModule(GameSettings::Instance());
@@ -1268,8 +1280,18 @@ void GWToolbox::UpdateInitialising(float)
     ToggleModule(InventoryManager::Instance());
     ToggleModule(HallOfMonumentsModule::Instance());
     ToggleModule(SettingsWindow::Instance());
+    ToggleModule(OpenGWControls::Instance()); // OpenGW: the demo's controls (drawn in the main window)
+    ToggleModule(OpenGWCharModel::Instance());
+    ToggleModule(OpenGWLogger::Instance());   // OpenGW: the PassiveLogger, built in (spec)
+    ToggleModule(OpenGWLayout::Instance()); // OpenGW: a playtest starts with a small compass, no weapon-set bar, the bags closed
+    ToggleModule(OpenGWPointer::Instance()); // OpenGW: the pointer stays put while the camera is turned
+    ToggleModule(OpenGWPartyBar::Instance()); // OpenGW: Pillars-style party portrait bar + active pause
+    ToggleModule(OpenGWTomeBook::Instance()); // OpenGW: Storybook-style 3-skill tome picker
+    ToggleModule(OpenGWKit::Instance());      // OpenGW: the kit player (toasts, cards, buttons from kit/ beside the DLL)
 
     ToolboxSettings::LoadModules(ini); // initialize all other modules as specified by the user
+
+    if (!OpenGWGuard::IsOn()) Disable(); // OpenGW: Startup read No6112: inert from the first frame, not after one module Update
 
     gwtoolbox_state = GWToolboxState::DrawInitialising;
 }
@@ -1318,7 +1340,7 @@ void GWToolbox::DrawTerminating(IDirect3DDevice9*)
 {
     ASSERT(gwtoolbox_state == GWToolboxState::DrawTerminating);
     // Save settings on the draw loop otherwise theme won't be saved
-    SaveSettings();
+    if (!OpenGWGuard::Closed()) SaveSettings(); // OpenGW: a guard close saves (and re-initialises) nothing
     ASSERT(DetachImgui());
     gwtoolbox_state = GWToolboxState::Terminating;
 }

@@ -162,10 +162,16 @@ file(GLOB SOURCES CONFIGURE_DEPENDS
     "Windows/Pathfinding/*.h"
     "Windows/Pathfinding/*.hpp"
     "Windows/Pathfinding/*.cpp"
+    "OpenGW/*.h"
+    "OpenGW/*.cpp"
     )
-    
+
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SOURCES})
 target_sources(GWToolboxdll PRIVATE ${SOURCES})
+# OpenGW: its own DLL name, no network in the binary (Resources' requests fail before curl), iphlpapi for the loopback guard.
+set_target_properties(GWToolboxdll PROPERTIES OUTPUT_NAME "OpenGWToolbox")
+target_compile_definitions(GWToolboxdll PRIVATE OPENGW_OFFLINE)
+target_link_libraries(GWToolboxdll PRIVATE iphlpapi.lib)
 
 # Wasm/*.cpp is the Emscripten-only mod_init scaffold (see Wasm/main_wasm.cpp) --
 # never compiled into this native target (uses GLES3/emscripten_sleep, not part of

@@ -137,6 +137,7 @@ namespace {
         if (logfile) fputs(line.c_str(), logfile);
 #endif
         if (logfile2) fputs(line.c_str(), logfile2);
+        Log::FlushFile(); // each line on disk at once: a client assert keeps every line before it (CY take)
     }
 
 

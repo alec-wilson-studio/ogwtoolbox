@@ -25,6 +25,11 @@ RestClient::RestClient() {}
 
 void RestClient::Execute()
 {
+#ifdef OPENGW_OFFLINE
+    // OpenGW: no network in the binary; every request fails here, before WinHTTP (also covers modules that skip Resources).
+    m_Status = ResponseStatus::Error;
+    return;
+#endif
     Perform();
 }
 
@@ -91,7 +96,11 @@ void AsyncRestClient::Abort()
 unsigned long __stdcall AsyncRestClient::ThreadProc(void* param)
 {
     auto* self = static_cast<AsyncRestClient*>(param);
+#ifdef OPENGW_OFFLINE
+    self->m_Status = ResponseStatus::Error; // OpenGW: no network in the binary, as Execute
+#else
     self->Perform();
+#endif
     self->m_Event.SetDone();
     return 0;
 }

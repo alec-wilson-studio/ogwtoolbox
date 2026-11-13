@@ -4,6 +4,7 @@
 #include <Str.h>
 
 #include "Inject.h"
+#include "OpenGWName.h"
 
 #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
 
@@ -167,7 +168,7 @@ static InjectScanResult RunScan()
 
                 bool injected;
                 ProcessModule module2;
-                if (process.GetModule(&module2, L"GWToolboxdll.dll")) {
+                if (process.GetModule(&module2, OPENGW_DLL_NAME)) {
                     injected = true;
                 }
                 else {

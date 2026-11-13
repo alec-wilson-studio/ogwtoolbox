@@ -720,7 +720,7 @@ void ToolboxUIElement::DrawBreakoutButton(IDirect3DDevice9*)
 
 bool ToolboxUIElement::DrawTabButton(const bool show_icon, const bool show_text, const bool center_align_text)
 {
-    ImGui::PushStyleColor(ImGuiCol_Button, visible ? ImGui::GetStyle().Colors[ImGuiCol_Button] : ImVec4(0, 0, 0, 0));
+    ImGui::PushStyleColor(ImGuiCol_Button, visible ? ImGui::GetStyle().Colors[ImGuiCol_Header] : ImVec4(0, 0, 0, 0)); // OpenGW: an open window's row is the selected blue (the hollow Button colour would not show)
     const ImVec2 pos = ImGui::GetCursorScreenPos();
     const ImVec2 textsize = ImGui::CalcTextSize(Name());
     const float width = ImGui::GetContentRegionAvail().x;
