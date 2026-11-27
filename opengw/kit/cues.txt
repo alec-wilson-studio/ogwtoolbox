@@ -1,0 +1,10 @@
+# The engine's events and the cue each sends (its `cues` row, modules/bridge/constants.json, copied 2026-12-02): event|cue line.
+# {key}s are filled by the event; a filled cue is 113 characters at most. The cue workbench (/kit workbench) lists these to load and edit;
+# a changed line goes back into the engine's row by hand. The kit player itself does not read this file.
+wipe|wipe|title=All fall to me, in time.|sub=Rise. The act begins again.
+clear|band|label=Stage cleared|title={zone}|sub=The boss has fallen.|tint=green
+loop|band|label=Loop {loops} complete|title={zone}|sub=The foes return stronger.|tint=wine
+act_won|card|kicker=Act complete|title={zone}|sub=The act is won. Rest now.|tint=ochre
+hero_unlocked|toast|label=Hero unlocked|title={names}|sub=Waiting in the city|tint=steel
+level_up|toast|label=Level up|title=Level {level}|sub=New attribute points|tint=green
+skill_learned|toast|label=Skill learned|title={skill}|sub=From a tome|tint=violet

@@ -1,0 +1,28 @@
+# OpenGW kit menus: PLACEHOLDER state for /kit map and /kit sheet until the engine feeds the real run. Format: OpenGW/KitMenus.h.
+# Read again each time a menu opens, so it can be edited while the client runs.
+run|seed=48213|loop=1|gold=140|act=1
+
+# Act I, mid-run: the gate and the first stage are behind, the party rests at the outpost, the road forks once before the act boss.
+# Only Ascalon City, Lakeside County and the Catacombs are confirmed names; the rest are named by what they are.
+act|name=Pre-Searing Ascalon
+stage|id=city|name=Ascalon City|type=outpost|state=done|to=lake
+stage|id=lake|name=Lakeside County|type=fight|state=done|to=camp
+stage|id=camp|name=Outpost|type=outpost|state=here|to=second,elite
+stage|id=second|name=Stage 2|type=fight|state=next|to=shrine
+stage|id=elite|name=Elite Stage|type=elite|state=next|to=catacombs
+stage|id=shrine|name=Shrine|type=shrine|state=locked|to=catacombs
+stage|id=catacombs|name=The Catacombs|type=boss|state=locked
+
+# The acts ahead, by name only (the video kit's campaign list).
+act|name=Post-Searing Ascalon
+act|name=Northern Shiverpeaks
+act|name=Kryta
+act|name=Act V
+act|name=Act VI
+act|name=Act VII
+act|name=Act VIII
+
+# The built maps allow a party of two: the player and one hero.
+party|max=2
+member|name=Aldric Vance|prof=Ranger|level=3|hp=92|hpmax=140|state=you|skills=Power Shot;Dual Shot;Troll Unguent;Charm Animal;Comfort Animal
+member|name=Devona|prof=Warrior|level=3|hp=160|hpmax=160|state=hero|drive=1|skills=Sever Artery;Gash;Healing Signet;Frenzy;Sprint

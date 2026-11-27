@@ -1,0 +1,10 @@
+# Director mode (/kit director on): F1 to F8 each play one of these cue lines, in this order. One cue line a line, as /kit takes it
+# (OpenGW/Kit.h); the cue workbench (/kit workbench) writes them. Lines after the eighth are not bound.
+toast|title=Sever Artery|sub=Sword attack
+toast|label=Level up|title=Level 3|sub=New attribute points|tint=green
+band|title=Lakeside County|sub=The boss has fallen.
+image|file=img/boss-slain-seal-crop.png|motion=stamp|hold=2.6|cy=300
+image|file=img/unlock-hero-devona-crop.png|motion=stamp|in=0.55
+seq|dir=kneel|n=58|hold=1.5|cy=420
+card|kicker=Act complete|title=Lakeside County|sub=The act is won. Rest now.|tint=ochre
+wipe

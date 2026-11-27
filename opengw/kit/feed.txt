@@ -1,0 +1,6 @@
+# Which of the engine's events the kit shows during play. One a line: <kind>, or <kind>|<label> for one labelled piece.
+# Everything else the engine sends is taken off the chat line and not drawn. Delete this file to show them all.
+# The Toolbox panel's Kit buttons and /kit lines are not events: they always show.
+# author, 3 Dec: "turn off the play triggers for now, except for party wipe doing the full screen one, and the ... tome skill learn".
+wipe
+toast|Skill learned
