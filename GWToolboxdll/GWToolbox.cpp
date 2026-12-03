@@ -1278,7 +1278,7 @@ void GWToolbox::UpdateInitialising(float)
     ToggleModule(GameSettings::Instance());
     ToggleModule(ChatSettings::Instance());
     ToggleModule(InventoryManager::Instance());
-    ToggleModule(HallOfMonumentsModule::Instance());
+    // OpenGW out: HallOfMonumentsModule (live-server only)
     ToggleModule(SettingsWindow::Instance());
     ToggleModule(OpenGWControls::Instance()); // OpenGW: the demo's controls (drawn in the main window)
     ToggleModule(OpenGWCharModel::Instance());

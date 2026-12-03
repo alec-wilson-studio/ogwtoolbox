@@ -164,11 +164,11 @@ namespace {
     // debug-only entries are in, off. opengw/tests/registered_set.py holds this list.
     std::vector<ModuleToggle> optional_modules = {
 #if USE_OBFUSCATOR
-        Obfuscator::Instance(),
+        // OpenGW out: Obfuscator (live-server/MMO only)
 #endif
         // OpenGW out: PluginModule, plugins link against GWToolboxdll.dll; this DLL is OpenGWToolbox.dll and the logger is built in
         BackupModule::Instance(),
-        ChatFilter::Instance(),
+        // OpenGW out: ChatFilter (live-server/MMO only)
         ItemDrops::Instance(),
         PartyWindowModule::Instance(),
         //HeroPanelPositionModule::Instance(),
@@ -177,18 +177,18 @@ namespace {
         // OpenGW out: TwitchModule, external service (Twitch IRC, its own sockets outside the offline choke)
         // OpenGW out: TeamspeakModule, external app
         // OpenGW out: Teamspeak5Module, external app
-        ObserverModule::Instance(),
+        // OpenGW out: ObserverModule (live-server/MMO only)
         HintsModule::Instance(),
         MouseFix::Instance(),
         KeyboardLanguageFix::Instance(),
         GuildWarsSettingsModule::Instance(),
-        PriceCheckerModule::Instance(),
+        // OpenGW out: PriceCheckerModule (live-server/MMO only)
         ItemTooltipModule::Instance(),
-        ResignLogModule::Instance(),
+        // OpenGW out: ResignLogModule (live-server/MMO only)
         PathfindingWindow::Instance(),
         QuestModule::Instance(),
         // OpenGW out: TestHarness, upstream's debug test harness
-        VanquishMapOverlayWidget::Instance(),
+        // OpenGW out: VanquishMapOverlayWidget (live-server/MMO only)
         // OpenGW out: PartyBroadcast, party search (MMO)
         CodeOptimiserModule::Instance(),
 #if 0
@@ -208,61 +208,61 @@ namespace {
         {DangerRingsModule::Instance(), false},
         LootBeaconsModule::Instance(),
         {SkillRangeRingsModule::Instance(), false},
-        {RiverModule::Instance(), false}, // OpenGW: upstream debug-only, here in every build, off
-        CartographerWidget::Instance(),
+        // OpenGW out: RiverModule (live-server/MMO only)
+        // OpenGW out: CartographerWidget (live-server/MMO only)
         PartyDamage::Instance(),
         BondsWidget::Instance(),
         ClockWidget::Instance(),
-        VanquishWidget::Instance(),
+        // OpenGW out: VanquishWidget (live-server/MMO only)
         ExploitableCorpseWidget::Instance(),
-        AlcoholWidget::Instance(),
+        // OpenGW out: AlcoholWidget (live-server/MMO only)
         WorldMapWidget::Instance(),
         EffectsMonitorWidget::Instance(),
-        LatencyWidget::Instance(),
+        // OpenGW out: LatencyWidget (live-server/MMO only)
         SkillMonitorWidget::Instance(),
         MissionMapWidget::Instance(),
         {InventoryOverlayWidget::Instance(), false}, // OpenGW: upstream debug-only, here in every build, off
         ActiveQuestWidget::Instance(),
-        TitleTrackerWidget::Instance(),
-        BountyKillTrackerWidget::Instance(),
-        PconsWindow::Instance(),
+        // OpenGW out: TitleTrackerWidget (live-server/MMO only)
+        // OpenGW out: BountyKillTrackerWidget (live-server/MMO only)
+        // OpenGW out: PconsWindow (live-server/MMO only)
         HotkeysWindow::Instance(),
         BuildsWindow::Instance(),
         HeroBuildsWindow::Instance(),
-        TravelWindow::Instance(),
+        // OpenGW out: TravelWindow (live-server/MMO only)
         InfoWindow::Instance(),
-        MaterialsWindow::Instance(),
+        // OpenGW out: MaterialsWindow (live-server/MMO only)
         // OpenGW out: TradeWindow, trade search (MMO)
         NotePadWindow::Instance(),
-        ObjectiveTimerWindow::Instance(),
+        // OpenGW out: ObjectiveTimerWindow (live-server/MMO only)
         // OpenGW out: FactionLeaderboardWindow, live faction leaderboard (MMO)
-        DailyQuests::Instance(),
-        FriendListWindow::Instance(),
-        ObserverPlayerWindow::Instance(),
-        ObserverTargetWindow::Instance(),
-        ObserverPartyWindow::Instance(),
-        ObserverExportWindow::Instance(),
-        CompletionWindow::Instance(),
-        RerollWindow::Instance(),
+        // OpenGW out: DailyQuests (live-server/MMO only)
+        // OpenGW out: FriendListWindow (live-server/MMO only)
+        // OpenGW out: ObserverPlayerWindow (live-server/MMO only)
+        // OpenGW out: ObserverTargetWindow (live-server/MMO only)
+        // OpenGW out: ObserverPartyWindow (live-server/MMO only)
+        // OpenGW out: ObserverExportWindow (live-server/MMO only)
+        // OpenGW out: CompletionWindow (live-server/MMO only)
+        // OpenGW out: RerollWindow (live-server/MMO only)
         PartyStatisticsWindow::Instance(),
-        DupingWindow::Instance(),
+        // OpenGW out: DupingWindow (live-server/MMO only)
         ArmoryWindow::Instance(),
         EnemyWindow::Instance(),
         TargetInfoWindow::Instance(),
         DropTrackerWindow::Instance(),
-        GWMarketWindow::Instance(),
+        // OpenGW out: GWMarketWindow (live-server/MMO only)
         InventorySorting::Instance(),
-        {PlaystyleRestrictionsWindow::Instance(), false}, // OpenGW: upstream debug-only, here in every build, off
+        // OpenGW out: PlaystyleRestrictionsWindow (live-server/MMO only)
         // OpenGW out: FavorTracker, Favor of the Gods, world-wide (MMO)
-        LoginModule::Instance(),
-        {AccountInventoryWindow::Instance(), false},
+        // OpenGW out: LoginModule (live-server/MMO only)
+        // OpenGW out: AccountInventoryWindow (live-server/MMO only)
         {PerformanceWindow::Instance(), false},
         TexmodModule::Instance(),
         {SplashScreenModule::Instance(), false},
         // OpenGW: upstream's debug-build windows, here in every build, off: research tools
-        {PacketLoggerWindow::Instance(), false},
-        {StringDecoderWindow::Instance(), false},
-        {DoorMonitorWindow::Instance(), false},
+        // OpenGW out: PacketLoggerWindow (live-server/MMO only)
+        // OpenGW out: StringDecoderWindow (live-server/MMO only)
+        // OpenGW out: DoorMonitorWindow (live-server/MMO only)
         {SkillListingWindow::Instance(), false},
     };
 
@@ -282,7 +282,7 @@ void ToolboxSettings::LoadModules(ToolboxIni* ini)
     inifile = ini;
 
     // OpenGW: upstream's debug windows are in optional_modules (off); PartySearchWindow and GWFileRequester stay out (#if 0 upstream).
-    GWToolbox::ToggleModule(VendorFix::Instance());
+    // OpenGW out: VendorFix (live-server/MMO only)
     GWToolbox::ToggleModule(AudioSettings::Instance());
 
     for (const auto& m : optional_modules) {

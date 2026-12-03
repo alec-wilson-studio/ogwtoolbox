@@ -18,8 +18,7 @@ from pathlib import Path
 # upstream 8.34 module except NEVER. Change it only with a decision on record.
 AGREED_CORE = {
     "CrashHandler", "Resources", "ToolboxTheme", "ItemDescriptionHandler", "ToolboxSettings", "MainWindow", "DialogModule",
-    "GwDatModule", "ChatCommands", "TransmoModule", "GameSettings", "ChatSettings", "InventoryManager", "HallOfMonumentsModule",
-    "SettingsWindow",
+    "GwDatModule", "ChatCommands", "TransmoModule", "GameSettings", "ChatSettings", "InventoryManager", "SettingsWindow",
     "OpenGWControls",  # ours (milestone step 2): the demo's Pause and Drive, drawn in the main window
     "OpenGWCharModel", # ours (csm): character select hero bodies from charmodels.txt
     "OpenGWLogger",    # ours (spec): the PassiveLogger, built in
@@ -30,23 +29,19 @@ AGREED_CORE = {
     "OpenGWKit",       # ours (author 12-02: "commit it and build the event feed"): the kit player, no network of its own
 }
 AGREED_OPTIONAL = {
-    "AccountInventoryWindow", "ActiveQuestWidget", "AlcoholWidget", "ArmoryWindow", "AudioSettings", "BackupModule", "BondsWidget",
-    "BountyKillTrackerWidget", "BuildsWindow", "CameraUnlockModule", "CartographerWidget", "ChatFilter", "ClockWidget",
-    "CodeOptimiserModule", "CompletionWindow", "DailyQuests", "DangerRingsModule", "DistanceWidget", "DoorMonitorWindow",
-    "DropTrackerWindow", "DupingWindow", "EffectsMonitorWidget", "EnemyWindow", "ExploitableCorpseWidget",
+    "ActiveQuestWidget", "ArmoryWindow", "AudioSettings", "BackupModule", "BondsWidget",
+    "BuildsWindow", "CameraUnlockModule", "ClockWidget",
+    "CodeOptimiserModule", "DangerRingsModule", "DistanceWidget", "DropTrackerWindow", "EffectsMonitorWidget", "EnemyWindow", "ExploitableCorpseWidget",
     "ExtraWeaponSets",  # behind #if 0 upstream, so never built in; listed because the parser ignores the preprocessor
-    "FpsFix", "FriendListWindow", "GWMarketWindow", "GameWorldRenderer", "GamepadModule", "GuildWarsSettingsModule", "HealthWidget",
+    "FpsFix", "GameWorldRenderer", "GamepadModule", "GuildWarsSettingsModule", "HealthWidget",
     "HeroBuildsWindow", "HintsModule", "HotkeysWindow", "InfoWindow", "InventoryOverlayWidget", "InventorySorting", "ItemDrops",
-    "ItemTooltipModule", "KeyboardLanguageFix", "LatencyWidget", "LoginModule", "LootBeaconsModule", "MaterialsWindow", "Minimap",
+    "ItemTooltipModule", "KeyboardLanguageFix", "LootBeaconsModule", "Minimap",
     "MissionMapWidget", "MouseFix", "NotePadWindow",
-    "Obfuscator",  # behind USE_OBFUSCATOR, as upstream
-    "ObjectiveTimerWindow", "ObserverExportWindow", "ObserverModule", "ObserverPartyWindow", "ObserverPlayerWindow",
-    "ObserverTargetWindow", "PacketLoggerWindow", "PartyDamage", "PartyStatisticsWindow", "PartyWindowModule", "PathfindingWindow",
-    "PconsWindow", "PerformanceWindow", "PlaystyleRestrictionsWindow", "PriceCheckerModule", "QuestModule", "RerollWindow",
-    "ResignLogModule", "RiverModule", "SkillListingWindow", "SkillMonitorWidget", "SkillRangeRingsModule", "SkillbarWidget",
-    "SplashScreenModule", "StringDecoderWindow", "TargetInfoWindow", "TexmodModule", "TextToSpeechModule", "TimerWidget",
-    "TitleTrackerWidget", "ToastNotifications", "TravelWindow", "VanquishMapOverlayWidget", "VanquishWidget", "VendorFix",
-    "WeatherModule", "WorldMapWidget",
+    # behind USE_OBFUSCATOR, as upstream
+    "PartyDamage", "PartyStatisticsWindow", "PartyWindowModule", "PathfindingWindow",
+    "PerformanceWindow", "QuestModule", "SkillListingWindow", "SkillMonitorWidget", "SkillRangeRingsModule", "SkillbarWidget",
+    "SplashScreenModule", "TargetInfoWindow", "TexmodModule", "TextToSpeechModule", "TimerWidget",
+    "ToastNotifications", "WeatherModule", "WorldMapWidget",
 }
 # Never registered: network outside the choke, MMO-only, or would replace our DLL. Checked separately so the reason is printed.
 NEVER = {
